@@ -1,0 +1,6 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/homeFragment"    android:icon="@mipmap/ic_launcher" android:title="홈"/>
+    <item android:id="@+id/lookAroundFragment" android:icon="@mipmap/ic_launcher" android:title="둘러보기"/>
+    <item android:id="@+id/searchFragment"  android:icon="@mipmap/ic_launcher" android:title="검색"/>
+    <item android:id="@+id/lockerFragment" android:icon="@mipmap/ic_launcher" android:title="보관함"/>
+</menu>
