@@ -200,7 +200,7 @@ class MainActivity : AppCompatActivity() {
                 music = "music_oortcloud",
                 coverImg = R.drawable.img_oort_album_exp,
                 isLike = false,
-                albumIdx = 5
+                //albumIdx = 5
             )
         )
         //DB에 데이터가 잘 들어갔는지 로그로 확인

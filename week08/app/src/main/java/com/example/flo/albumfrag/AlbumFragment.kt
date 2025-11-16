@@ -31,8 +31,8 @@ class AlbumFragment : Fragment() {
         binding = FragmentAlbumBinding.inflate(inflater, container, false)
 
         //Home에서 넘어온 데이터 받아오기
-        val albumJson = arguments?.getString("album")
-        val album = getAlbumDatas() //전달받은 앨범 데이터 가져옴
+        val albumData = arguments?.getString("album")
+        val album = gson.fromJson(albumData, Album::class.java)
 
         //Home에서 넘어온 데이터 반영
         isLiked = isLikedAlbum(album.id)
@@ -58,6 +58,8 @@ class AlbumFragment : Fragment() {
         return binding.root
 
     }
+
+    //리팩토링 중. 일단 사용 x
     private fun getAlbumDatas(): Album {
         // 1. arguments로 전달받은 albumId 꺼내기
         val albumId = arguments?.getInt("albumId", 0) ?: 0

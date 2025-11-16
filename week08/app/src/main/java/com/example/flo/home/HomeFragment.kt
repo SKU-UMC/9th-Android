@@ -13,6 +13,7 @@ import com.example.flo.databinding.FragmentHomeBinding
 import com.example.flo.data.album.Album
 import com.example.flo.activities.MainActivity
 import com.example.flo.data.db.SongDatabase
+import com.google.gson.Gson
 
 class HomeFragment : Fragment() {
     lateinit var binding: FragmentHomeBinding
@@ -72,13 +73,16 @@ class HomeFragment : Fragment() {
         return binding.root
     }
 
-    //앨범프래그먼트로 전환 시 클릭한 앨범의 id 전달
+    //앨범프래그먼트로 전환 시 클릭한 앨범 데이터를 JSON으로 전달
     private fun changeAlbumFragment(album: Album) {
-        val bundle = Bundle().apply {
-            putInt("albumId", album.id) // ID만 전달
-        }
         (context as MainActivity).supportFragmentManager.beginTransaction()
-            .replace(R.id.main_frm, AlbumFragment().apply { arguments = bundle })
+            .replace(R.id.main_frm, AlbumFragment().apply {
+                arguments = Bundle().apply {
+                    val gson = Gson()
+                    val albumJson = gson.toJson(album)
+                    putString("album", albumJson)
+                }
+            })
             .commitAllowingStateLoss()
     }
 

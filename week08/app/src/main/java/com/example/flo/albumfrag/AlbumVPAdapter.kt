@@ -4,14 +4,13 @@ import android.os.Bundle
 import androidx.fragment.app.Fragment
 import androidx.viewpager2.adapter.FragmentStateAdapter
 
-//수록곡 전달을 위해 인자 하나 더 추가 -> 나 이거 왜써놓은거지 ㅋㅋ
 class AlbumVPAdapter(fragment: Fragment, private val albumId: Int) : FragmentStateAdapter(fragment){
 
     override fun getItemCount(): Int = 3
 
     override fun createFragment(position: Int): Fragment {
         val bundle = Bundle().apply {
-            putInt("albumId", albumId)
+            putInt("albumId", albumId+1) //이 방식이 맞나...
         }
 
         return when (position) {

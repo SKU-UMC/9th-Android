@@ -9,8 +9,6 @@ class LockerVPAdapter(fragment: Fragment) : FragmentStateAdapter(fragment) {
 
     override fun createFragment(position: Int): Fragment {
         Log.d("FragmentCheck2", "createfrag")
-//        val gson = Gson()
-//        val songJson = gson.toJson(song)
 
         return when(position) {
             0 -> {
