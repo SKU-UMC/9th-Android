@@ -40,7 +40,7 @@ class SavedalbumFragment : Fragment() {
 
         val savedAlbumRVAdapter = SavedAlbumRVAdapter()
 
-        //이거 강사가 이상하게 한 것 같은데 내가 다시 해야겠다.
+        //이거 강사가 이상하게 한 것 같은데 내가 나중에 다시 해야겠다.
         savedAlbumRVAdapter.setMyItemClickListener(object : SavedAlbumRVAdapter.MyItemClickListener{
             override fun onRemoveAlbum(albumId: Int) {
                 albumDB.albumDao().getLikedAlbums(getJwt())
