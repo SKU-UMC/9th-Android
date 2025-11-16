@@ -9,9 +9,10 @@ import com.example.flo.home.HomeFragment
 import com.example.flo.locker.LockerFragment
 import com.example.flo.look.LookFragment
 import com.example.flo.R
+import com.example.flo.data.album.Album
 import com.example.flo.search.SearchFragment
-import com.example.flo.data.Song
-import com.example.flo.data.SongDatabase
+import com.example.flo.data.song.Song
+import com.example.flo.data.db.SongDatabase
 import com.example.flo.databinding.ActivityMainBinding
 import com.google.gson.Gson
 
@@ -28,7 +29,8 @@ class MainActivity : AppCompatActivity() {
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)
 
-        inputDummySongs() //더미 데이터 db에 삽입
+        inputDummySongs() //더미 송 데이터 db에 삽입
+        inputDummyAlbums() //더미 앨범 데이터 db에 삽입
 
         //하단플레이어에 나오는 노래를 Song객체에 저장 -> roomDB로 대체
 //        val song = Song(
@@ -142,7 +144,7 @@ class MainActivity : AppCompatActivity() {
                 music = "music_lilac",
                 coverImg = R.drawable.img_album_exp2,
                 isLike = false,
-                albumIdx = 1
+                //albumIdx = 1
             )
         )
 
@@ -156,7 +158,7 @@ class MainActivity : AppCompatActivity() {
                 music = "music_bboom",
                 coverImg = R.drawable.img_great_album_exp,
                 isLike = false,
-                albumIdx = 2
+                //albumIdx = 2
             )
         )
 
@@ -170,7 +172,7 @@ class MainActivity : AppCompatActivity() {
                 music = "music_butter",
                 coverImg = R.drawable.img_album_exp,
                 isLike = false,
-                albumIdx = 3
+                //albumIdx = 3
             )
         )
 
@@ -184,7 +186,7 @@ class MainActivity : AppCompatActivity() {
                 music = "music_irisout",
                 coverImg = R.drawable.img_iris_album_exp,
                 isLike = false,
-                albumIdx = 4
+                //albumIdx = 4
             )
         )
 
@@ -201,11 +203,48 @@ class MainActivity : AppCompatActivity() {
                 albumIdx = 5
             )
         )
-
         //DB에 데이터가 잘 들어갔는지 로그로 확인
         val _songs = songDB.songDao().getSongs() //테이블의 모든 송을 가져옴
         Log.d("DB data", _songs.toString()) //DB에 데이터가 잘 들어갔는지 확인
+    }
 
+    //ROOM_DB
+    private fun inputDummyAlbums() {
+        val songDB = SongDatabase.getInstance(this)!!
+        val albums = songDB.albumDao().getAlbums()
+
+        if (albums.isNotEmpty()) return
+
+        songDB.albumDao().insert(
+            Album(
+                0,
+                "IU 5th Album 'LILAC'", "아이유 (IU)", coverImg = R.drawable.img_album_exp2
+            )
+        )
+        songDB.albumDao().insert(
+            Album(
+                1,
+                "GREAT!", "모모랜드 (MOMOLAND)", coverImg = R.drawable.img_great_album_exp
+            )
+        )
+        songDB.albumDao().insert(
+            Album(
+                2,
+                "Butter", "방탄소년단 (BTS)", coverImg = R.drawable.img_album_exp
+            )
+        )
+        songDB.albumDao().insert(
+            Album(
+                3,
+                "LOST CORNER", "요네즈 켄시 (Kenshi Yonezu)", coverImg = R.drawable.img_iris_album_exp
+            )
+        )
+        songDB.albumDao().insert(
+            Album(
+                4,
+                "END THEORY", "윤하 (YOUNHA)", coverImg = R.drawable.img_oort_album_exp
+            )
+        )
     }
 
 }

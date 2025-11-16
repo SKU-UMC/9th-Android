@@ -5,7 +5,7 @@ import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.RecyclerView
 import com.example.flo.databinding.ItemSavedsongBinding
-import com.example.flo.data.Song
+import com.example.flo.data.song.Song
 
 class SavedsongRVAdapter(): RecyclerView.Adapter<SavedsongRVAdapter.ViewHolder>() {
     private var songs = ArrayList<Song>()

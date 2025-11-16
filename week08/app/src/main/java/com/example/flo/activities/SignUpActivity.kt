@@ -6,11 +6,10 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import com.example.flo.data.SongDatabase
+import com.example.flo.data.db.SongDatabase
 
-import com.example.flo.data.User
+import com.example.flo.data.user.User
 import com.example.flo.databinding.ActivitySignupBinding
-import kotlin.math.sign
 
 class SignUpActivity : AppCompatActivity() {
     private lateinit var binding: ActivitySignupBinding

@@ -1,4 +1,4 @@
-package com.example.flo.data
+package com.example.flo.data.user
 
 import androidx.room.Entity
 import androidx.room.PrimaryKey

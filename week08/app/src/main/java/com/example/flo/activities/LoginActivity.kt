@@ -6,7 +6,7 @@ import android.util.Log
 import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
-import com.example.flo.data.SongDatabase
+import com.example.flo.data.db.SongDatabase
 import com.example.flo.databinding.ActivityLoginBinding
 
 class LoginActivity : AppCompatActivity() {

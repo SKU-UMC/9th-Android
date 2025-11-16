@@ -10,8 +10,8 @@ import android.widget.Toast
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import com.example.flo.databinding.ActivitySongBinding
-import com.example.flo.data.Song
-import com.example.flo.data.SongDatabase
+import com.example.flo.data.song.Song
+import com.example.flo.data.db.SongDatabase
 import com.google.gson.Gson
 import com.example.flo.R
 

@@ -8,10 +8,8 @@ import androidx.fragment.app.Fragment
 import androidx.recyclerview.widget.LinearLayoutManager
 import com.example.flo.R
 import com.example.flo.databinding.FragmentSongBinding
-import com.example.flo.data.Album
-import com.example.flo.data.Song
-import com.example.flo.data.SongDatabase
-import com.google.gson.Gson
+import com.example.flo.data.song.Song
+import com.example.flo.data.db.SongDatabase
 
 class SongFragment : Fragment() {
     lateinit var binding: FragmentSongBinding

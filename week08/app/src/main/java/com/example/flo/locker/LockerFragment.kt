@@ -8,13 +8,10 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.appcompat.app.AppCompatActivity
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.ReportFragment.Companion.reportFragment
 import com.example.flo.activities.LoginActivity
 import com.example.flo.activities.MainActivity
 import com.example.flo.databinding.FragmentLockerBinding
-import com.example.flo.data.Song
 import com.google.android.material.tabs.TabLayoutMediator
-import kotlin.math.log
 
 class LockerFragment : Fragment() {
     lateinit var binding: FragmentLockerBinding
@@ -40,9 +37,9 @@ class LockerFragment : Fragment() {
         }.attach()
 
         //로그인 액티비티로 화면전환
-        binding.login.setOnClickListener {
-            startActivity(Intent(activity, LoginActivity::class.java))
-        }
+//        binding.login.setOnClickListener {
+//            startActivity(Intent(activity, LoginActivity::class.java))
+//        }
         return binding.root
     }
 
@@ -53,7 +50,7 @@ class LockerFragment : Fragment() {
 
     //SharedPreferences에서 JWT를 가져오는 메서드
     private fun getJwt(): Int {
-        val spf = activity?.getSharedPreferences("auth", MODE_PRIVATE) //activity? : 프래그먼트에서의 작성방법
+        val spf = activity?.getSharedPreferences("auth", MODE_PRIVATE) //activity?->프래그먼트에서의 작성방법
         return spf!!.getInt("jwt", 0)
     }
 
@@ -66,6 +63,7 @@ class LockerFragment : Fragment() {
                 startActivity(Intent(activity, LoginActivity::class.java))
             }
         }
+
         else {
             binding.login.text = "로그아웃"
             binding.login.setOnClickListener {
@@ -76,6 +74,7 @@ class LockerFragment : Fragment() {
         }
     }
 
+    //로그아웃 함수. SharedPreferences에서 jwt를 제거한다
     private fun logout() {
         val spf = activity?.getSharedPreferences("auth", AppCompatActivity.MODE_PRIVATE)
         val editor = spf!!.edit()
@@ -83,7 +82,4 @@ class LockerFragment : Fragment() {
         editor.apply()
     }
 
-    private fun setInit(song: Song) {
-
-    }
 }

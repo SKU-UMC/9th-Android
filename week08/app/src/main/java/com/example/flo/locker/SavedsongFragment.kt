@@ -5,10 +5,9 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.fragment.app.Fragment
-import com.example.flo.R
 import com.example.flo.databinding.FragmentSavedsongBinding
-import com.example.flo.data.Song
-import com.example.flo.data.SongDatabase
+import com.example.flo.data.song.Song
+import com.example.flo.data.db.SongDatabase
 
 class SavedsongFragment : Fragment() {
 

@@ -10,15 +10,15 @@ import androidx.viewpager2.widget.ViewPager2
 import com.example.flo.albumfrag.AlbumFragment
 import com.example.flo.R
 import com.example.flo.databinding.FragmentHomeBinding
-import com.example.flo.data.Album
-import com.example.flo.data.Song
+import com.example.flo.data.album.Album
 import com.example.flo.activities.MainActivity
-import com.example.flo.data.SongDatabase
-import com.google.gson.Gson
+import com.example.flo.data.db.SongDatabase
 
 class HomeFragment : Fragment() {
     lateinit var binding: FragmentHomeBinding
     private var albumDatas = ArrayList<Album>() // 오늘의 앨범에 나올 앨범들을 위함
+
+    private lateinit var songDB: SongDatabase
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -26,9 +26,14 @@ class HomeFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         binding = FragmentHomeBinding.inflate(inflater, container, false)
-        inputDummyAlbums() //DB에 앨범데이터 삽입(초기설정용)
 
-        albumDatas = getTodayAlbumDatas() //DB에서 앨범 리스트 가져오기
+        //데이터 리스트 생성 더미 데이터
+        songDB = SongDatabase.getInstance(requireContext())!!
+        albumDatas.addAll(songDB.albumDao().getAlbums())
+
+        //inputDummyAlbums() //DB에 앨범데이터 삽입(초기설정용)
+
+        //albumDatas = getTodayAlbumDatas() //DB에서 앨범 리스트 가져오기
 
         //리사이클러뷰 어댑터 등록 (앨범 나열)
         val albumRVAdapter = AlbumRVAdapter(albumDatas)
@@ -67,6 +72,17 @@ class HomeFragment : Fragment() {
         return binding.root
     }
 
+    //앨범프래그먼트로 전환 시 클릭한 앨범의 id 전달
+    private fun changeAlbumFragment(album: Album) {
+        val bundle = Bundle().apply {
+            putInt("albumId", album.id) // ID만 전달
+        }
+        (context as MainActivity).supportFragmentManager.beginTransaction()
+            .replace(R.id.main_frm, AlbumFragment().apply { arguments = bundle })
+            .commitAllowingStateLoss()
+    }
+
+    //리팩토링 중, 일단 사용 X
     private fun inputDummyAlbums() {
         //DB인스턴스를 만든다
         val songDB = SongDatabase.getInstance(requireContext())!!
@@ -84,20 +100,13 @@ class HomeFragment : Fragment() {
             insert(Album(5, "END THEORY", "윤하 (YOUNHA)", false, R.drawable.img_oort_album_exp))
         }
     }
+
+    //리팩토링 중, 일단 사용 X
     private fun getTodayAlbumDatas(): ArrayList<Album> {
         val songDB = SongDatabase.getInstance(requireContext())!!
         albumDatas = ArrayList(songDB.albumDao().getAlbums()) // DB에서 앨범 리스트 가져오기
         return albumDatas
     }
 
-    //앨범프래그먼트로 전환 시 클릭한 앨범의 id 전달
-    private fun changeAlbumFragment(album: Album) {
-        val bundle = Bundle().apply {
-            putInt("albumId", album.id) // ID만 전달
-        }
-        (context as MainActivity).supportFragmentManager.beginTransaction()
-            .replace(R.id.main_frm, AlbumFragment().apply { arguments = bundle })
-            .commitAllowingStateLoss()
-    }
 
 }
