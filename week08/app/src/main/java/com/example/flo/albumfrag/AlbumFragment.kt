@@ -102,9 +102,9 @@ class AlbumFragment : Fragment() {
         return likeId != null //유저가 좋아요를 했으면 null이 아님
     }
 
-    private fun disLikedAlbum(albumId: Int) {
+    private fun disLikedAlbum(userId: Int, albumId: Int) {
         val songDB = SongDatabase.getInstance(requireContext())!!
-        val userId = getJwt()
+        songDB.albumDao().disLikedAlbum(userId, albumId)
     }
 
     private fun setOnClickListeners(album: Album) {
@@ -112,7 +112,7 @@ class AlbumFragment : Fragment() {
         binding.albumLikeIv.setOnClickListener {
             if (isLiked) {
                 binding.albumLikeIv.setImageResource(R.drawable.ic_my_like_off)
-                disLikedAlbum(album.id)
+                disLikedAlbum(userId, album.id)
             }else {
                 binding.albumLikeIv.setImageResource(R.drawable.ic_my_like_on)
                 likeAlbum(userId, album.id)
