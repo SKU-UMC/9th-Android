@@ -34,7 +34,7 @@ interface AlbumDao {
     @Query("DELETE FROM LikeTable WHERE userId = :userId AND albumId =:albumId")
     fun disLikedAlbum(userId:Int, albumId:Int): Int?
 
-    //LikeTable, AlbumTable을 각가 LT, AT로 대신 사용하겠다
+    //LikeTable, AlbumTable을 각각 LT, AT로 대신 사용하겠다
     //LEFT JOIN on : 왼쪽에 있는 LT를 기준으로 조인을 시켜주겠다. 즉 테이블을 붙임 -> LT.albumID=AT.id가 되도록!
     //현재 사용자와 LT에 있는 userId가 같은 것들의 정보만 모두 가져와라
     @Query("SELECT AT.* FROM LikeTable as LT LEFT JOIN AlbumTable as AT on LT.albumId = AT.id WHERE LT.userId = :userId")
